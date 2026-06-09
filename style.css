@@ -1,0 +1,16 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#222;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#222;color:#fff}
+.logo{font-size:1.2rem;font-weight:bold}
+.hero{background:#FF69B4;color:#fff;text-align:center;padding:40px 15px}
+.hero h1{font-size:2rem}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
+.card{border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center}
+.card h3{font-size:1rem;margin:8px 0}
+.price{color:#FF69B4;font-weight:bold;margin-bottom:8px}
+.btn{display:inline-block;background:#25D366;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+.social,.address{text-align:center;padding:20px}
+.social a{color:#FF69B4;text-decoration:none;font-weight:bold}
+footer{background:#222;color:#fff;text-align:center;padding:15px;margin-top:20px}
+svg{width:100%;height:auto}
