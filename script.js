@@ -1,10 +1,10 @@
 /* IMAGES DU MENU — change juste le nom du fichier ici, sans toucher au reste :
-   img1.jpg = Milkshake | img2.jpg = Cheesy Fries | img3.jpg = District Classic | img5.jpg = Double Smash | img6.jpg = Crispy Chicken | img7.jpg = District Fries | img8.jpg = Hero */
+   img1.jpg = Milkshake | img2.jpg = Cheesy Fries | img3.jpg = District Classic | img5.jpg = Double Smash | img5.jpg = Crispy Chicken | img7.jpg = District Fries | img8.jpg = Hero */
 /* BUN DISTRICT — script.js | Panier + filtres + WhatsApp | SANS backend */
 const WHATSAPP_NUMBER = "24100000000"; // ← REMPLACE par ton vrai numéro, sans + ni espaces. Ex: "24177123456"
 const PRODUCTS = [
   {id:"classic", name:"District Classic", cat:"smash", tag:"BEST-SELLER", price:4500, img:"img3.jpg", desc:"Steak smashé, cheddar fondant, salade, tomate, sauce District."},
-  {id:"double", name:"Double Smash", cat:"smash", tag:"DOUBLE", price:5500, img:"img5.jpg", desc:"Double steak smashé, double cheddar, cornichons, sauce signature."},
+  {id:"double", name:"Double Smash", cat:"smash", tag:"DOUBLE", price:5500, img:"img8.jpg", desc:"Double steak smashé, double cheddar, cornichons, sauce signature."},
   {id:"chicken", name:"Crispy Chicken", cat:"chicken", tag:"CROUSTILLANT", price:4000, img:"img5.jpg", desc:"Poulet croustillant doré, salade fraîche, mayo douce, pain brioché."},
   {id:"fries", name:"District Fries", cat:"accomp", tag:"CLASSIQUE", price:2500, img:"img7.jpg", desc:"Frites dorées et croustillantes, sel fin. Simples, parfaites."},
   {id:"cheesy", name:"Cheesy Fries", cat:"loaded", tag:"GOURMAND", price:3000, img:"img2.jpg", desc:"Frites, cheddar fondu, bacon croustillant, oignons verts."},
