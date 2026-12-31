@@ -1,12 +1,14 @@
+/* IMAGES DU MENU — change juste le nom du fichier ici, sans toucher au reste :
+   img1.jpg = Milkshake | img2.jpg = Cheesy Fries | img3.jpg = District Classic | img5.jpg = Double Smash | img6.jpg = Crispy Chicken | img7.jpg = District Fries | img8.jpg = Hero */
 /* BUN DISTRICT — script.js | Panier + filtres + WhatsApp | SANS backend */
 const WHATSAPP_NUMBER = "24100000000"; // ← REMPLACE par ton vrai numéro, sans + ni espaces. Ex: "24177123456"
 const PRODUCTS = [
-  {id:"classic", name:"District Classic", cat:"smash", tag:"BEST-SELLER", price:4500, img:"img/classic.webp", desc:"Steak smashé, cheddar fondant, salade, tomate, sauce District."},
-  {id:"double", name:"Double Smash", cat:"smash", tag:"DOUBLE", price:5500, img:"img/double.webp", desc:"Double steak smashé, double cheddar, cornichons, sauce signature."},
-  {id:"chicken", name:"Crispy Chicken", cat:"chicken", tag:"CROUSTILLANT", price:4000, img:"img/chicken.webp", desc:"Poulet croustillant doré, salade fraîche, mayo douce, pain brioché."},
-  {id:"fries", name:"District Fries", cat:"accomp", tag:"CLASSIQUE", price:2500, img:"img/fries.webp", desc:"Frites dorées et croustillantes, sel fin. Simples, parfaites."},
-  {id:"cheesy", name:"Cheesy Fries", cat:"loaded", tag:"GOURMAND", price:3000, img:"img/cheesy.webp", desc:"Frites, cheddar fondu, bacon croustillant, oignons verts."},
-  {id:"milkshake", name:"Milkshake Vanilla", cat:"boissons", tag:"FRAIS", price:2500, img:"img/milkshake.webp", desc:"Vanille crémeuse, chantilly, un classique qui fait du bien."},
+  {id:"classic", name:"District Classic", cat:"smash", tag:"BEST-SELLER", price:4500, img:"img3.jpg", desc:"Steak smashé, cheddar fondant, salade, tomate, sauce District."},
+  {id:"double", name:"Double Smash", cat:"smash", tag:"DOUBLE", price:5500, img:"img5.jpg", desc:"Double steak smashé, double cheddar, cornichons, sauce signature."},
+  {id:"chicken", name:"Crispy Chicken", cat:"chicken", tag:"CROUSTILLANT", price:4000, img:"img5.jpg", desc:"Poulet croustillant doré, salade fraîche, mayo douce, pain brioché."},
+  {id:"fries", name:"District Fries", cat:"accomp", tag:"CLASSIQUE", price:2500, img:"img7.jpg", desc:"Frites dorées et croustillantes, sel fin. Simples, parfaites."},
+  {id:"cheesy", name:"Cheesy Fries", cat:"loaded", tag:"GOURMAND", price:3000, img:"img2.jpg", desc:"Frites, cheddar fondu, bacon croustillant, oignons verts."},
+  {id:"milkshake", name:"Milkshake Vanilla", cat:"boissons", tag:"FRAIS", price:2500, img:"img1.jpg", desc:"Vanille crémeuse, chantilly, un classique qui fait du bien."},
 ];
 const OFFERS = [
   {id:"duo", name:"Menu Duo", price:9900, desc:"2 burgers + 2 frites + 2 boissons. Parfait à deux.", detail:"2× Burger • 2× Frites • 2× Boisson"},
@@ -22,7 +24,7 @@ function renderProducts(){
   const list = PRODUCTS.filter(p => activeFilter==="all" || p.cat===activeFilter);
   grid.innerHTML = list.map(p => `
     <article class="card" data-cat="${p.cat}">
-      <div class="card-img"><img src="${p.img}" alt="${p.name}"><span class="card-tag">${p.tag}</span></div>
+      <div class="card-img"><img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='img8.jpg'"><span class="card-tag">${p.tag}</span></div>
       <div class="card-body"><h3>${p.name}</h3><p>${p.desc}</p>
       <div class="card-foot"><span class="price">${fmt(p.price)}</span><button class="btn btn-orange btn-sm" onclick="addToCart('${p.id}')">Ajouter au panier +</button></div></div>
     </article>`).join("");
@@ -32,7 +34,7 @@ function renderOffers(){
     <article class="offer-card"><span class="badge">OFFRE</span><h3 style="margin:12px 0 4px;font-size:24px">${o.name}</h3><p>${o.desc}</p><p><small>${o.detail}</small></p><div class="big">${fmt(o.price)}</div><br><button class="btn btn-orange" onclick="addOffer('${o.id}')">Ajouter l'offre +</button></article>`).join("");
 }
 function addToCart(id){ const item = PRODUCTS.find(p=>p.id===id); cart[id] = cart[id] || {item, qty:0}; cart[id].qty++; updateCart(); showToast(item.name+" ajouté ✓"); }
-function addOffer(id){ const o = OFFERS.find(x=>x.id===id); const item = {id:o.id, name:o.name, price:o.price, img:"img/hero.webp"}; cart[id] = cart[id] || {item, qty:0}; cart[id].qty++; updateCart(); showToast(o.name+" ajouté ✓"); }
+function addOffer(id){ const o = OFFERS.find(x=>x.id===id); const item = {id:o.id, name:o.name, price:o.price, img:"img8.jpg"}; cart[id] = cart[id] || {item, qty:0}; cart[id].qty++; updateCart(); showToast(o.name+" ajouté ✓"); }
 function changeQty(id, d){ if(!cart[id]) return; cart[id].qty += d; if(cart[id].qty<=0) delete cart[id]; updateCart(); }
 function removeItem(id){ delete cart[id]; updateCart(); }
 function cartTotal(){ return Object.values(cart).reduce((s,c)=>s + c.item.price*c.qty, 0); }
